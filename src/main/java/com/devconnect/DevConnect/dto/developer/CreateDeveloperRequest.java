@@ -13,13 +13,6 @@ public class CreateDeveloperRequest {
     @Size(max=100, message = "Email must not exceed 100 characters")
     private String email;
 
-    @NotBlank(message = "Phone Number is required and must not be blank")
-    @Pattern(
-            regexp = "^\\+[1-9]\\d{0,2}-\\d{5,16}$",
-            message = "Phone number must follow +<Country Code>-<PhoneNumber> format (e.g., +91-9876543210)"
-    )
-    private String phoneNumber;
-
     @NotBlank(message = "Bio is required and must not be blank")
     @Size(max = 2000, message = "Bio must not exceed 2000 characters")
     private String bio;
@@ -105,13 +98,5 @@ public class CreateDeveloperRequest {
 
     public void setLinkedInUrl(String linkedInUrl) {
         this.linkedInUrl = linkedInUrl;
-    }
-
-    public String getPhoneNumber() {
-        return phoneNumber;
-    }
-
-    public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
     }
 }
